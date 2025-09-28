@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title%} Modifier de taches {% endblock %}
+
+{% load static %}
+
+{% block content %}
+<!-- Formulaire de création -->
+
+<form method="post" class="text-center">
+    {% csrf_token %}
+   
+    {{ form }}
+    <input type="submit" class="bg-blue-500 text-white p-2 rounded cursor-pointer" value="Ajouter"></>
+</form>
+
+<!-- Liste des tâches -->
+ 
+{% endblock %}

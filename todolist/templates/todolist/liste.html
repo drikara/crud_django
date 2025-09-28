@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title%} Liste de taches {% endblock %}
+
+{% load static %}
+
+{% block content %}
+<!-- Formulaire de création -->
+ <h1 class="text-center py-5 text-xl">Gestion de Tache</h1>
+<form method="post" class="text-center">
+    {% csrf_token %}
+   
+    {{ form }}
+    <input type="submit" class="bg-blue-500 text-white p-2 rounded cursor-pointer" value="Ajouter"></>
+</form>
+
+<!-- Liste des tâches -->
+<table class="table-auto mx-auto m-10 border border-gray-400 p-10">
+    <thead>
+        <tr class="border border-gray-400 p-15">
+            <th class="border border-gray-300 p-5">N°</th>
+            <th class="border border-gray-300 p-5">Taches</th>
+            <th class="border border-gray-300 p-5">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for tache in taches %}
+        <tr class="border border-gray-400 p-5">
+            <td class="border border-gray-400 text-center">{{ forloop.counter }}</td>
+            <td class="border border-gray-400 px-5">{{ tache.tache }}</td>
+            <td class="p-5">
+                <a href="{% url 'modifier_tache' tache.id %}" class="bg-amber-500 text-white p-2">Modifier</a>
+                <a href="{% url 'supprimer_tache' tache.id %}" class="bg-red-500 text-white p-2">Supprimer</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="3" class="text-center p-5">Aucune tâche pour le moment</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
